@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme colours (light + dark) ─────────────────────────────── */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#FAF9EF, #11160C);
+  --ink: light-dark(#1D2711, #EEF1DE);
+  --mute: light-dark(#5A6345, #AAB293);
+  --skin: light-dark(#2F4419, #1A260F);   /* dark avocado skin: hero + delivery bands */
+  --skin2: light-dark(#3D5722, #24331A);
+  --flesh: light-dark(#DDE7A6, #45572A);  /* buttery flesh: chips, highlights */
+  --butter: light-dark(#F0F3D3, #1A2213); /* soft panels */
+  --card: light-dark(#FFFFFF, #182012);
+  --pit: light-dark(#7A4A28, #D39A69);    /* warm pit brown: accent */
+  --line: light-dark(#DFE0C9, #2B3520);
+}
+
+@layer base {
+  *, *::before, *::after { min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 130px; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-bg text-ink font-sans antialiased; overflow-x: clip; line-height: 1.55; }
+  h1, h2, h3, h4 { @apply font-serif font-semibold; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); }
+  :focus-visible { outline: 3px solid var(--pit); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: #DDE7A6; color: #1D2711; }
+}
+
+@layer components {
+  .band { padding: clamp(36px, 5vw, 72px) max(5vw, 16px); }
+  .wrap { @apply mx-auto max-w-site; }
+  .note { @apply text-[13px] text-mute; }
+  .lead-mute { @apply mt-2 max-w-[36em] text-mute; }
+
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full px-[22px] py-3 font-bold no-underline transition duration-200 hover:-translate-y-px; }
+  .btn-skin { @apply btn bg-skin text-on hover:bg-skin2; }
+  .btn-flesh { @apply btn bg-[#DDE7A6] text-[#1D2711]; }
+  .btn-ghost { @apply btn bg-transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .link-btn { @apply min-h-[44px] px-1 py-2.5 font-bold underline underline-offset-[3px]; }
+  .icon-btn { @apply relative grid h-11 w-11 place-items-center rounded-xl hover:bg-butter; }
+  .badge { @apply absolute right-[3px] top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-pit px-1 text-[11px] font-bold text-white; }
+  .price { @apply whitespace-nowrap text-lg font-bold; }
+  .price s { @apply ml-1.5 text-sm font-medium text-mute; }
+  .field { @apply min-h-[48px] rounded-xl border border-line bg-card p-3 text-base; }
+  .panel-shadow { box-shadow: 0 30px 60px -36px rgba(30, 40, 15, 0.5); }
+
+  /* product picture box: photo or drawing, centred on a tint */
+  .pic { @apply relative grid place-items-center overflow-hidden; }
+  .pic > img { @apply absolute inset-0 h-full w-full object-cover; }
+  .pic > .drawn { @apply grid h-[86%] w-[86%] place-items-center transition-transform duration-500; }
+  .pic > .drawn svg { width: 100%; height: 100%; }
+
+  .card-lift { transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s; }
+  .card-lift:hover { transform: translateY(-6px); box-shadow: 0 26px 40px -28px rgba(30, 40, 15, 0.55); }
+  .card-lift:hover .drawn, .card-lift:hover .pic > img { transform: scale(1.05); }
+  .pic > img { transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+
+  .drift { animation: drift 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .rise { animation: rise 0.45s ease; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  details summary { list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: '+'; font-size: 22px; line-height: 1; color: var(--pit); transition: transform 0.25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+}
+
+@keyframes drift { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(8px, -14px) rotate(25deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.shimmer {
+  background: linear-gradient(110deg, var(--butter) 30%, var(--card) 50%, var(--butter) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
