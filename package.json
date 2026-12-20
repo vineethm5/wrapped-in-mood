@@ -10,7 +10,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server/index.js",
-    "cf:dev": "vite build && npx wrangler pages dev dist"
+    "cf:dev": "vite build && npx wrangler dev"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
