@@ -9,12 +9,14 @@
     "dev:api": "node server/index.js",
     "build": "vite build",
     "preview": "vite preview",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "cf:dev": "vite build && npx wrangler pages dev dist"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "framer-motion": "^14.14.0",
+    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -24,6 +26,6 @@
     "concurrently": "^10.0.7",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.19",
-    "vite": "^8.4.1"
+    "vite": "^7.0.0"
   }
 }

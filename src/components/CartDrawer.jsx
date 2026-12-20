@@ -7,12 +7,14 @@ import { rupees } from '../lib/util.js';
 import { startCheckout } from '../lib/checkout.js';
 import { CloseIcon } from './Icons.jsx';
 import ProductImage from './ProductImage.jsx';
+import CheckoutPanel from './CheckoutPanel.jsx';
 
 /** Slide-in basket with quantities, delivery slot and checkout. */
 export default function CartDrawer() {
   const { cart, subtotal, changeQty, cartOpen, setCartOpen } = useStore();
   const [slot, setSlot] = useState('today');
   const [notice, setNotice] = useState(false);
+  const [paying, setPaying] = useState(false);
 
   useEffect(() => {
     const esc = (e) => e.key === 'Escape' && (setCartOpen(false), setNotice(false));
@@ -22,10 +24,9 @@ export default function CartDrawer() {
 
   const checkout = async () => {
     const result = await startCheckout({ cart, slot, subtotal });
-    if (result === 'not-connected') {
-      setCartOpen(false);
-      setNotice(true);
-    }
+    setCartOpen(false);
+    if (result === 'upi') setPaying(true);
+    else setNotice(true); // 'not-connected': no UPI id set in data/site.js
   };
 
   return (
@@ -95,6 +96,8 @@ export default function CartDrawer() {
           )}
         </motion.aside>
       )}
+
+      {paying && <CheckoutPanel key="checkout" slot={slot} onClose={() => setPaying(false)} />}
 
       {notice && (
         <div key="notice" className="pointer-events-none fixed inset-0 z-[42] grid place-items-center p-4">

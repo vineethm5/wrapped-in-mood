@@ -44,6 +44,8 @@ export function StoreProvider({ children }) {
     setCart((c) => c.map((i) => (i.id === id ? { ...i, qty: i.qty + delta } : i)).filter((i) => i.qty > 0));
   }, []);
 
+  const clearCart = useCallback(() => setCart([]), []);
+
   const toggleWish = useCallback(
     (id) => {
       const has = wishlist.includes(id);
@@ -63,14 +65,14 @@ export function StoreProvider({ children }) {
     const count = cart.reduce((n, i) => n + i.qty, 0);
     const subtotal = cart.reduce((n, i) => n + (getProduct(i.id)?.price ?? 0) * i.qty, 0);
     return {
-      cart, count, subtotal, addToCart, changeQty,
+      cart, count, subtotal, addToCart, changeQty, clearCart,
       wishlist, toggleWish,
       pincode, setPincode,
       filters, setFilters, browse,
       cartOpen, setCartOpen,
       toast, notify,
     };
-  }, [cart, wishlist, pincode, filters, cartOpen, toast, addToCart, changeQty, toggleWish, browse, notify]);
+  }, [cart, wishlist, pincode, filters, cartOpen, toast, addToCart, changeQty, clearCart, toggleWish, browse, notify]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

@@ -151,3 +151,19 @@ src/lib/
 | **Sentiment & Co.** | Say it with something you can hold. |
 
 Check that the name and domain are free (and trademarks in India) before you commit.
+
+---
+
+## Going live: Cloudflare Pages + UPI payments
+
+### Payments (manual UPI, no gateway)
+1. Open `src/data/site.js` and put your UPI id in `PAYMENT.upiId` (leave `''` to keep checkout switched off).
+2. Customers pay by QR / UPI app, enter the 12-digit UPI reference (UTR), and an order message opens in WhatsApp to `BRAND.whatsapp`.
+3. **Before dispatching, match the amount and UTR in your own UPI/bank app.** Nothing confirms payments automatically, and screenshots can be faked.
+
+### Hosting on Cloudflare Pages (free)
+- `functions/api/message.js` is the Cloudflare version of `/api/message` (the Express server in `server/` is now only for working on your own computer).
+- Pages settings: build command `npm run build`, output directory `dist`.
+- In Pages → Settings → Variables and Secrets add `ANTHROPIC_API_KEY` as a **Secret** (plus `AI_PROVIDER` / `OPENAI_API_KEY` if you use OpenAI). Without a key the site just uses its built-in messages.
+- Add a rate-limit rule for `/api/message` (Security → WAF → Rate limiting rules) and a monthly spend limit at your AI provider.
+- Test locally the Cloudflare way: put keys in a `.dev.vars` file (git-ignored), then `npm run cf:dev`.

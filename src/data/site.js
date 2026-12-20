@@ -5,7 +5,7 @@
 export const BRAND = {
   name: 'Wrapped in Mood',
   tagline: 'Gifts that say what you feel.',
-  email: 'hello@wrappedinmood.in',
+  email: 'hellowrappedinmood@gmail.com',
   phone: '+91 9740735798',
   phone1: '+91 9590732500',
   whatsapp: 'https://wa.me/919740735798',
@@ -15,6 +15,17 @@ export const BRAND = {
   supportHours: '9 AM–10 PM',
   // Optional real photo for the hero, e.g. '/hero.jpg' in public/. null = drawn scene.
   heroPhoto: null,
+};
+
+/**
+ * Where customers pay. Put YOUR UPI ID in `upiId` (the one in your UPI app,
+ * e.g. 'yourname@okhdfcbank'). Leave it '' and checkout shows
+ * "payments aren't switched on yet" instead of a QR code.
+ * Orders arrive as a WhatsApp message on BRAND.whatsapp.
+ */
+export const PAYMENT = {
+  upiId: 'vineeth.apple5-2@okaxis',
+  payeeName: 'Wrapped in Mood', // shown to the customer inside their UPI app
 };
 
 /** Orders placed before this hour (24h clock, customer's local time) go out same day. */
