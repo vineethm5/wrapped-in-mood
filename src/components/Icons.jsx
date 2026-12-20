@@ -9,7 +9,7 @@ export const PinIcon = (p) => <svg {...base} width={20} height={20} {...p}><path
 export const SearchIcon = (p) => <svg {...base} width={18} height={18} {...p}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
 export const CloseIcon = (p) => <svg {...base} {...p}><path d="M6 6l12 12M18 6 6 18" /></svg>;
 export const InstagramIcon = (p) => <svg {...base} width={18} height={18} {...p}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>;
-// export const PinterestIcon = (p) => <svg {...base} width={18} height={18} {...p}><circle cx="12" cy="12" r="9" /><path d="M11 8c3-1 6 1 5 4s-4 3-5 1M11 10l-2 10" /></svg>;
+export const PinterestIcon = (p) => <svg {...base} width={18} height={18} {...p}><circle cx="12" cy="12" r="9" /><path d="M11 8c3-1 6 1 5 4s-4 3-5 1M11 10l-2 10" /></svg>;
 export const WhatsAppIcon = (p) => <svg {...base} width={18} height={18} {...p}><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z" /></svg>;
 
 /** The avocado-half logo mark. */
