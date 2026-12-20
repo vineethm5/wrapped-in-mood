@@ -9,15 +9,8 @@ export const PinIcon = (p) => <svg {...base} width={20} height={20} {...p}><path
 export const SearchIcon = (p) => <svg {...base} width={18} height={18} {...p}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
 export const CloseIcon = (p) => <svg {...base} {...p}><path d="M6 6l12 12M18 6 6 18" /></svg>;
 export const InstagramIcon = (p) => <svg {...base} width={18} height={18} {...p}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>;
-export const PinterestIcon = (p) => <svg {...base} width={18} height={18} {...p}><circle cx="12" cy="12" r="9" /><path d="M11 8c3-1 6 1 5 4s-4 3-5 1M11 10l-2 10" /></svg>;
+// export const PinterestIcon = (p) => <svg {...base} width={18} height={18} {...p}><circle cx="12" cy="12" r="9" /><path d="M11 8c3-1 6 1 5 4s-4 3-5 1M11 10l-2 10" /></svg>;
 export const WhatsAppIcon = (p) => <svg {...base} width={18} height={18} {...p}><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z" /></svg>;
 
 /** The avocado-half logo mark. */
-export const LogoMark = ({ size = 34 }) => (
-  <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-    <path d="M20 3c7 0 11 7 13 14s1 20-13 20S5 24 7 17 13 3 20 3z" fill="#2F4419" />
-    <path d="M20 7c5 0 8 6 9.5 11.5S29 33 20 33s-11-9-9.5-14.5S15 7 20 7z" fill="#DDE7A6" />
-    <circle cx="20" cy="23" r="6.5" fill="#7A4A28" />
-    <circle cx="18" cy="21" r="1.8" fill="#B07A4E" />
-  </svg>
-);
+   

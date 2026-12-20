@@ -10,8 +10,8 @@ export const BRAND = {
   phone1: '+91 9590732500',
   whatsapp: 'https://wa.me/919740735798',
   // address: 'Studio 4, Jubilee Hills, Hyderabad',
-  instagram: 'https://instagram.com/',
-  pinterest: 'https://pinterest.com/',
+  instagram: 'https://www.instagram.com/wrapped_in_mood',
+  // pinterest: 'https://pinterest.com/',
   supportHours: '9 AM–10 PM',
   // Optional real photo for the hero, e.g. '/hero.jpg' in public/. null = drawn scene.
   heroPhoto: null,
