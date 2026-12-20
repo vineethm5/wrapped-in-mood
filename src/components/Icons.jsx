@@ -14,3 +14,12 @@ export const WhatsAppIcon = (p) => <svg {...base} width={18} height={18} {...p}>
 
 /** The avocado-half logo mark. */
    
+/** The avocado-half logo mark. */
+export const LogoMark = ({ size = 34 }) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+    <path d="M20 3c7 0 11 7 13 14s1 20-13 20S5 24 7 17 13 3 20 3z" fill="#2F4419" />
+    <path d="M20 7c5 0 8 6 9.5 11.5S29 33 20 33s-11-9-9.5-14.5S15 7 20 7z" fill="#DDE7A6" />
+    <circle cx="20" cy="23" r="6.5" fill="#7A4A28" />
+    <circle cx="18" cy="21" r="1.8" fill="#B07A4E" />
+  </svg>
+);
