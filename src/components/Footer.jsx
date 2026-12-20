@@ -12,7 +12,7 @@ export default function Footer() {
   };
   const cols = [
     ['Shop', [['Hampers', '#shop'], ['Flowers', '#shop'], ['Cakes', '#shop'], ['Plants', '#shop']]],
-    ['Help', [['Track order', '#top'], ['Delivery & returns', '#top'], ['FAQs', '#top'], ['Corporate gifting', '#top']]],
+    // ['Help', [['Track order', '#top'], ['Delivery & returns', '#top'], ['FAQs', '#top'], ['Corporate gifting', '#top']]],
   ];
   return (
     <footer className="band bg-[#1B260F] text-[#D7DEBC]">
@@ -26,7 +26,7 @@ export default function Footer() {
               <button className="btn-flesh">Join</button>
             </form>
             <div className="mt-4 flex gap-2">
-              {[[BRAND.instagram, 'Instagram', InstagramIcon], [BRAND.pinterest, 'Pinterest', PinterestIcon], [BRAND.whatsapp, 'WhatsApp', WhatsAppIcon]].map(([href, label, Icon]) => (
+              {[[BRAND.instagram, 'Instagram', InstagramIcon], [BRAND.whatsapp, 'WhatsApp', WhatsAppIcon]].map(([href, label, Icon]) => (
                 <a key={label} href={href} aria-label={label} target="_blank" rel="noreferrer" className="grid h-11 w-11 place-items-center rounded-full border border-[#3B4A27] hover:text-[#DDE7A6]">
                   <Icon />
                 </a>
